@@ -1,0 +1,384 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Architecture generator" version="24.7.17">
+  <diagram id="page-1" name="01 Контекст">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01 / Контекст сервиса" style="text;html=0;align=left;fontSize=28;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Версия 1.0.0 • локальный кандидат • схема соответствует текущему коду • 29.11.2026" style="text;html=0;align=left;fontSize=17;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="author" target="saas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="300" />
+              <mxPoint x="780" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="HTTPS /survey/token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="guest" target="saas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="665" />
+              <mxPoint x="780" y="665" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="Email через worker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="saas" target="smtp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="490" />
+              <mxPoint x="1080" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="Эксплуатация" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="ops" target="saas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="695" />
+              <mxPoint x="1080" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="author" value="АВТОР&#10;Регистрация и кабинет&#10;Создание и публикация&#10;Статистика и удаление" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#3564a5;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="210" width="320" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="guest" value="РЕСПОНДЕНТ&#10;Без регистрации&#10;Прохождение по ссылке" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#3564a5;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="590" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="saas" value="СЕРВИС ОПРОСОВ&#10;Flask + Jinja2&#10;Модульный монолит&#10;Изоляция по owner_id" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="600" y="380" width="360" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="smtp" value="ПОЧТОВЫЙ ПРОВАЙДЕР&#10;Подтверждение email&#10;Восстановление доступа" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff4df;strokeColor=#a97526;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="210" width="340" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ops" value="ОПЕРАТОР&#10;Релизы, мониторинг&#10;Восстановление данных" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f2f4f7;strokeColor=#64748b;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="620" width="340" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Граница продукта: один аккаунт владеет своими опросами. Респонденты не видят результаты.&#10;Вне первого релиза: биллинг, команды, публичный API, файлы и автоматическая оценка тестов.&#10;Стрелки показывают инициатора взаимодействия; ответы по сети не прорисованы отдельно." style="text;html=0;align=left;verticalAlign=top;fontSize=17;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="950" width="1520" height="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-2" name="02 Компоненты">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02 / Модули и хранилища" style="text;html=0;align=left;fontSize=28;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Один репозиторий и образ • web и email worker — отдельные процессы" style="text;html=0;align=left;fontSize=17;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="ui" target="auth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ui" target="survey">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="290" />
+              <mxPoint x="600" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ui" target="response">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="290" />
+              <mxPoint x="980" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="ui" target="stats">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="auth" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="560" />
+              <mxPoint x="520" y="560" />
+              <mxPoint x="520" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="survey" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="590" />
+              <mxPoint x="780" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="response" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="590" />
+              <mxPoint x="780" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="stats" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="560" />
+              <mxPoint x="1050" y="560" />
+              <mxPoint x="1050" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="Лимиты" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ui" target="redis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="200" />
+              <mxPoint x="30" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="Outbox" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="worker" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="WEB / JINJA2&#10;Формы, CSRF, cookie&#10;Маршруты Flask" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#3564a5;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="600" y="150" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="AUTH&#10;Аккаунты и сессии&#10;Email и сброс пароля" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="70" y="350" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="survey" value="SURVEYS&#10;Черновик → публикация&#10;Закрытие / копирование" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="450" y="350" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="response" value="RESPONSES&#10;Валидация и транзакция&#10;Идемпотентность POST" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="830" y="350" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="stats" value="ANALYTICS&#10;SQL-агрегаты&#10;История с пагинацией" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="350" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="POSTGRESQL / SQLALCHEMY&#10;Бизнес-данные, сессии&#10;Токены и email_outbox" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1eafa;strokeColor=#8055a0;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="600" y="650" width="360" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="REDIS&#10;Лимиты и блокировка входа&#10;Ответы и сессии не хранит" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1eafa;strokeColor=#8055a0;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="70" y="650" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="NOTIFICATIONS WORKER&#10;Lease, retry, timeout&#10;SMTP → email-провайдер" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff4df;strokeColor=#a97526;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="650" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Сервисы сценариев проверяют права и правила; шаблоны не выполняют SQL.&#10;Worker читает outbox из PostgreSQL; Redis не содержит анкеты, сессии или задания писем.&#10;Operations: health, очистка истёкших записей и heartbeat. Внутренние вызовы между модулями — в одном приложении." style="text;html=0;align=left;verticalAlign=top;fontSize=17;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="950" width="1520" height="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-3" name="03 Данные">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="03 / Модель данных" style="text;html=0;align=left;fontSize=28;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Стрелки: родитель → дочерние записи • 1:N • полный список полей и FK в ARCHITECTURE.md" style="text;html=0;align=left;fontSize=17;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="users" target="surveys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="surveys" target="questions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="users" target="sessions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="users" target="tokens">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="230" />
+              <mxPoint x="20" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="users" target="outbox">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="230" />
+              <mxPoint x="440" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="surveys" target="submissions">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="355" />
+              <mxPoint x="765" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="questions" target="options">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="submissions" target="answers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="480" />
+              <mxPoint x="1020" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="options" target="answers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1355" y="625" />
+              <mxPoint x="1325" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="questions" target="answers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1570" y="230" />
+              <mxPoint x="1570" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="users" value="USERS&#10;id PK; email UNIQUE&#10;password_hash; is_admin&#10;email_verified_at" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#3564a5;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys" value="SURVEYS&#10;id PK; owner_id FK&#10;public_token UNIQUE&#10;status; title; dates" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="590" y="150" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="questions" value="QUESTIONS&#10;id PK; survey_id FK&#10;text; position; allow_custom&#10;UNIQUE(survey_id, position)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="150" width="370" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sessions" value="SESSIONS&#10;id PK; user_id FK&#10;token_hash UNIQUE&#10;expires_at" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1eafa;strokeColor=#8055a0;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="submissions" value="SUBMISSIONS&#10;id PK; survey_id FK&#10;submission_key_hash UNIQUE&#10;created_at" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="590" y="400" width="350" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="options" value="OPTIONS&#10;id PK; question_id FK&#10;text; position&#10;UNIQUE(question_id, position)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="400" width="370" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="tokens" value="AUTH_TOKENS&#10;id PK; user_id FK&#10;token_hash; purpose&#10;expires_at; used_at" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1eafa;strokeColor=#8055a0;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="690" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="outbox" value="EMAIL_OUTBOX&#10;id PK; user_id FK&#10;payload_encrypted; status&#10;attempts; lease; next_attempt" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff4df;strokeColor=#a97526;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="590" y="690" width="350" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="answers" value="ANSWERS&#10;id PK; submission_id FK&#10;survey_id; question_id FK&#10;option_id или custom_text&#10;UNIQUE(submission_id,question_id)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="690" width="430" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Составные FK answers запрещают смешивать вопросы, варианты и анкеты разных опросов.&#10;Одна анкета = Submission + все Answer в единой транзакции. Один Answer на каждый вопрос.&#10;Сессии и auth_tokens содержат хеши токенов. Outbox шифруется и очищается после доставки.&#10;fixture_links связывает ключи демо-фикстур с id. service_heartbeats хранит heartbeat worker." style="text;html=0;align=left;verticalAlign=top;fontSize=17;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="950" width="1520" height="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-4" name="04 Развёртывание">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="04 / Развёртывание и эксплуатация" style="text;html=0;align=left;fontSize=28;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Подготовленный контур Compose • на этой машине не запускался • нет высокой доступности" style="text;html=0;align=left;fontSize=17;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="client" target="nginx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="HTTP внутри сети" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nginx" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="web" target="pg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="365" />
+              <mxPoint x="670" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="Лимиты" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="web" target="redis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="140" />
+              <mxPoint x="410" y="140" />
+              <mxPoint x="410" y="370" />
+              <mxPoint x="195" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="Outbox" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="worker" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="Ежедневная копия" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="pg" target="backup">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="665" />
+              <mxPoint x="705" y="665" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="Probe + алерты" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="monitor" target="nginx">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="655" />
+              <mxPoint x="440" y="655" />
+              <mxPoint x="440" y="340" />
+              <mxPoint x="670" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="Релиз" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#64748b;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="release" target="web">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1520" y="815" />
+              <mxPoint x="1520" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="client" value="ИНТЕРНЕТ&#10;Браузер автора / гостя" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#eaf2ff;strokeColor=#3564a5;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="180" width="290" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="nginx" value="NGINX / TLS&#10;Публичные 80 / 443&#10;Reverse proxy" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="520" y="180" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="GUNICORN + FLASK&#10;Web-процессы&#10;/private network" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f5ee;strokeColor=#337451;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="180" width="350" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="REDIS&#10;Rate limiting&#10;Без публичного порта" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1eafa;strokeColor=#8055a0;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="450" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" value="POSTGRESQL&#10;Постоянный том&#10;Без публичного порта" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1eafa;strokeColor=#8055a0;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="520" y="450" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="EMAIL WORKER&#10;Тот же образ&#10;SMTP с TLS → провайдер" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff4df;strokeColor=#a97526;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="450" width="350" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor" value="МОНИТОРИНГ&#10;Health, 5xx, latency&#10;Email, backup, TLS, диск" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f2f4f7;strokeColor=#64748b;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="740" width="340" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="backup" value="ВНЕШНЕЕ ХРАНИЛИЩЕ&#10;Зашифрованный pg_dump&#10;14 ежедневных копий&#10;Restore каждый месяц" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff4df;strokeColor=#a97526;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="520" y="740" width="370" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="release" value="CI / RELEASE&#10;Тесты → образ → backup&#10;Миграции → deploy → smoke&#10;Секреты вне Git" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f2f4f7;strokeColor=#64748b;fontSize=17;fontFamily=Arial;align=left;verticalAlign=middle;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="740" width="400" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Только edge доступен извне. Production и staging используют разные данные и секреты.&#10;Цели восстановления: RPO ≤ 24 ч, RTO ≤ 4 ч; требуют фактической restore-репетиции.&#10;Домен, SMTP, внешний backup и канал алертов задаются при запуске; схема не означает, что они уже настроены." style="text;html=0;align=left;verticalAlign=top;fontSize=17;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="950" width="1520" height="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

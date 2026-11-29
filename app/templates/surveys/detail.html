@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ survey.title }}{% endblock %}
+{% block content %}
+  <h1>{{ survey.title }}</h1>
+  <p>{{ survey.description }}</p>
+  <p>
+    Статус:
+    {% if survey.status == 'draft' %}черновик{% elif survey.status == 'published' %}опубликован{% else %}закрыт{% endif %}
+  </p>
+  {% if survey.status == 'draft' %}
+    <p class="muted">Публичная ссылка уже закреплена, но откроется только после публикации. Для публикации нужен подтверждённый email.</p>
+  {% elif survey.status == 'closed' %}
+    <p class="muted">Сбор завершён. Новые ответы не принимаются. Ссылку можно оставить: гости увидят сообщение о завершении.</p>
+  {% endif %}
+  <div class="public-link">
+    <label class="stack">Публичная ссылка
+      <input id="public-url" type="text" readonly value="{{ public_url }}">
+    </label>
+    <button type="button" data-copy="public-url">Копировать</button>
+  </div>
+  <div class="actions">
+    <a class="button secondary" href="{{ url_for('analytics.stats', survey_id=survey.id) }}">Статистика</a>
+    <a class="button secondary" href="{{ url_for('analytics.export_results', survey_id=survey.id) }}">Скачать JSON</a>
+    {% if survey.status == 'draft' %}
+      <a class="button secondary" href="{{ url_for('surveys.edit', survey_id=survey.id) }}">Редактировать</a>
+      <form method="post" action="{{ url_for('surveys.publish', survey_id=survey.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Опубликовать</button>
+      </form>
+    {% elif survey.status == 'published' %}
+      <form method="post" action="{{ url_for('surveys.close', survey_id=survey.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Закрыть сбор</button>
+      </form>
+    {% endif %}
+    <form method="post" action="{{ url_for('surveys.copy', survey_id=survey.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="secondary">Копировать в черновик</button>
+    </form>
+  </div>
+  <section class="card">
+    <h2>Удаление опроса</h2>
+    <p>Вместе с опросом удалятся вопросы и ответы. Восстановить их в сервисе будет нельзя.</p>
+    <form method="post" action="{{ url_for('surveys.delete', survey_id=survey.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="choice"><input type="checkbox" name="confirm" value="yes"> Я подтверждаю удаление</label>
+      <button type="submit">Удалить опрос</button>
+    </form>
+  </section>
+  <script src="{{ url_for('static', filename='copy-link.js') }}"></script>
+{% endblock %}

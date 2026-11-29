@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="er" name="Модель данных">
+    <mxGraphModel pageWidth="1650" pageHeight="1260" page="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="Онлайн-опросы  /  Модель данных PostgreSQL" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=36;fontColor=#17324D;fontStyle=1;fillColor=none;strokeColor=none;">
+          <mxGeometry x="25" y="15" width="1560" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" vertex="1" parent="1" value="Версия 1.0.0     •     PK — первичный ключ     FK — внешний ключ     UQ — уникальность     ? — допускается NULL" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=20;fontColor=#17324D;fontStyle=0;fillColor=none;strokeColor=none;">
+          <mxGeometry x="25" y="78" width="1570" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="users-surveys" edge="1" parent="1" source="users" target="surveys" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="users-sessions" edge="1" parent="1" source="users" target="sessions" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="users-auth_tokens" edge="1" parent="1" source="users" target="auth_tokens" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=0;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="19" y="241" />
+              <mxPoint x="19" y="833" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="users-email_outbox" edge="1" parent="1" source="users" target="email_outbox" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=1;exitY=0.85;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="407" y="301.2" />
+              <mxPoint x="407" y="857" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="surveys-questions" edge="1" parent="1" source="surveys" target="questions" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=1;exitY=0.45;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys-submissions" edge="1" parent="1" source="surveys" target="submissions" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=1;exitY=0.85;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="854" y="321.6" />
+              <mxPoint x="854" y="541" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="questions-options" edge="1" parent="1" source="questions" target="options" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="questions-answers" edge="1" parent="1" source="questions" target="answers" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=1;exitY=0.9;entryX=0;entryY=0.7;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="309.8" />
+              <mxPoint x="1260" y="872.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="submissions-answers" edge="1" parent="1" source="submissions" target="answers" style="edgeStyle=none;rounded=0;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=0.5;exitY=1;entryX=0;entryY=0.35;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="803.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="options-answers" edge="1" parent="1" source="options" target="answers" style="edgeStyle=none;rounded=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;strokeColor=#466480;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="users" vertex="1" parent="1" value="USERS&#10;&#10;id  PK&#10;email_normalized  UQ&#10;password_hash&#10;is_admin&#10;email_verified_at  ?&#10;created_at" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="50" y="155" width="280" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="sessions" vertex="1" parent="1" value="SESSIONS&#10;&#10;id  PK&#10;user_id  FK&#10;token_hash  UQ&#10;expires_at&#10;created_at" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="50" y="455" width="280" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_tokens" vertex="1" parent="1" value="AUTH_TOKENS&#10;&#10;id  PK&#10;user_id  FK&#10;token_hash  UQ&#10;purpose&#10;expires_at&#10;used_at  ?" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="50" y="735" width="280" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="email_outbox" vertex="1" parent="1" value="EMAIL_OUTBOX&#10;&#10;id  PK&#10;user_id  FK&#10;kind&#10;payload_encrypted&#10;status, attempts&#10;next_attempt_at&#10;locked_until  ?&#10;created_at, sent_at  ?" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="510" y="735" width="280" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys" vertex="1" parent="1" value="SURVEYS&#10;&#10;id  PK&#10;owner_id  FK&#10;title, description&#10;public_token  UQ&#10;status, created_at&#10;published_at  ?, closed_at  ?" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="510" y="155" width="280" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="submissions" vertex="1" parent="1" value="SUBMISSIONS&#10;&#10;id  PK&#10;survey_id  FK&#10;submission_key_hash  UQ&#10;created_at&#10;UQ (id, survey_id)" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="930" y="455" width="280" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="questions" vertex="1" parent="1" value="QUESTIONS&#10;&#10;id  PK&#10;survey_id  FK&#10;text, position&#10;allow_custom&#10;UQ (survey_id, position)&#10;UQ (id, survey_id)" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="930" y="155" width="280" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="options" vertex="1" parent="1" value="OPTIONS&#10;&#10;id  PK&#10;question_id  FK&#10;text, position&#10;UQ (question_id, position)&#10;UQ (id, question_id)" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="1330" y="155" width="280" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="answers" vertex="1" parent="1" value="ANSWERS&#10;&#10;id  PK&#10;submission_id  FK*&#10;survey_id  FK*&#10;question_id  FK*&#10;option_id  FK*  ?&#10;custom_text  ?&#10;UQ (submission_id, question_id)" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=16;fontColor=#17324D;fontStyle=0;fillColor=#F0F6F7;strokeColor=#94a3b8;">
+          <mxGeometry x="1330" y="735" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="keys" vertex="1" parent="1" value="* Составные внешние ключи answers&#10;(submission_id, survey_id) → submissions (id, survey_id)&#10;(question_id, survey_id) → questions (id, survey_id)&#10;(option_id, question_id) → options (id, question_id), если выбран вариант" style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=19;fontColor=#17324D;fontStyle=0;fillColor=#EDF5F4;strokeColor=#94a3b8;">
+          <mxGeometry x="36" y="1010" width="1575" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="note" vertex="1" parent="1" value="В ответе ровно одно из полей: option_id или custom_text. Свой текст допустим, только если у вопроса allow_custom. Служебные таблицы fixture_links и service_heartbeats к анкете не присоединены." style="html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontFamily=Arial;fontSize=17;fontColor=#17324D;fontStyle=0;fillColor=none;strokeColor=none;">
+          <mxGeometry x="36" y="1171" width="1560" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

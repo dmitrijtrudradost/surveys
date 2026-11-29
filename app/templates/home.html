@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Сервис опросов{% endblock %}
+{% block content %}
+  <h1>Опросы, которые можно отправить ссылкой</h1>
+  <p>Автор создаёт опрос, публикует уникальную ссылку и смотрит статистику. Респондент отвечает без регистрации.</p>
+  <div class="actions">
+    {% if current_user %}
+      <a class="button" href="{{ url_for('surveys.new') }}">Создать опрос</a>
+    {% else %}
+      <a class="button" href="{{ url_for('auth.register') }}">Создать аккаунт</a>
+      <a class="button secondary" href="{{ url_for('auth.login') }}">Войти</a>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Статистика: {{ survey.title }}{% endblock %}
+{% block content %}
+  <h1>Статистика</h1>
+  <p>{{ survey.title }}</p>
+  <p><strong>Заполнено анкет:</strong> {{ stats.submission_count }}</p>
+  <p><a class="button secondary" href="{{ url_for('analytics.export_results', survey_id=survey.id) }}">Скачать JSON</a></p>
+  {% if stats.submission_count == 0 %}<p>Пока никто не ответил.</p>{% endif %}
+  {% for question in stats.questions %}
+    {% set columns = numeric_scale(question.options | map(attribute='text') | list) %}
+    <section class="stat-card card" data-chart-card data-default="{{ 'columns' if columns else 'bars' }}">
+      <h2>{{ question.text }}</h2>
+      <p class="muted">Ответов на вопрос: {{ question.answer_count }}</p>
+      <div class="chart-switch" role="radiogroup" aria-label="Вид диаграммы: {{ question.text }}">
+        {% if columns %}
+          <button type="button" role="radio" data-mode="columns" aria-checked="true">Столбцы</button>
+        {% else %}
+          <button type="button" role="radio" data-mode="bars" aria-checked="true">Полосы</button>
+        {% endif %}
+        <button type="button" role="radio" data-mode="doughnut" aria-checked="false">Кольцевая</button>
+        <button type="button" role="radio" data-mode="polar" aria-checked="false">Полярная</button>
+      </div>
+      <p class="chart-hint" data-polar-hint hidden>Длина сектора показывает долю ответов</p>
+      <div class="chart-frame" data-chart-frame>
+        <p class="chart-empty" data-empty hidden>Пока никто не ответил.</p>
+        <canvas id="chart-{{ question.id }}" data-chart role="img" aria-label="Диаграмма: {{ question.text }}"></canvas>
+      </div>
+      <ul class="chart-legend" data-legend hidden></ul>
+      <div class="bar-fallback" data-bars>
+        {% for option in question.options %}
+          <div class="bar-row">
+            <span>{{ option.text }}</span>
+            <svg class="track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="fill" x="0" y="0" height="10" width="{{ option.percentage }}"></rect>
+            </svg>
+          </div>
+        {% endfor %}
+      </div>
+      <details class="exact-values">
+        <summary>Точные значения</summary>
+        <table>
+          <caption>Распределение вариантов</caption>
+          <thead><tr><th>Вариант</th><th>Число</th><th>Процент</th></tr></thead>
+          <tbody>
+            {% for option in question.options %}
+              <tr{% if option.id is none %} data-custom="1"{% endif %}>
+                <td>{{ option.text }}</td>
+                <td data-count="{{ option.count }}">{{ option.count }}</td>
+                <td data-percent="{{ option.percentage }}">{{ option.percentage_display }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    </section>
+  {% endfor %}
+  <details class="recent-submissions"{% if stats.recent.page > 1 %} open{% endif %}>
+    <summary>
+      <span class="when-closed">Показать анкеты ({{ stats.submission_count }})</span>
+      <span class="when-open">Скрыть анкеты ({{ stats.submission_count }})</span>
+    </summary>
+    <h2>Заполненные анкеты</h2>
+    {% if stats.recent["items"] %}
+      <div class="response-toolbar">
+        <div class="chart-switch" role="radiogroup" aria-label="Вид списка анкет" data-response-switch>
+          <button type="button" role="radio" data-response-view="cards" aria-checked="true">Карточки</button>
+          <button type="button" role="radio" data-response-view="table" aria-checked="false">Таблица</button>
+        </div>
+        <div class="response-expand" data-expand-tools>
+          <button type="button" class="secondary" data-expand-all>Развернуть все</button>
+          <button type="button" class="secondary" data-collapse-all>Свернуть все</button>
+        </div>
+      </div>
+      <div class="response-list" data-response-cards>
+        {% for item in stats.recent["items"] %}
+          <details class="response-card">
+            <summary>
+              <span class="response-heading">
+                <span>Анкета {{ item.number }}</span>
+                <time datetime="{{ item.created_iso }}">{{ item.created_label }}</time>
+              </span>
+            </summary>
+            <div class="response-pairs">
+              {% for answer in item.answers %}
+                <div class="response-pair">
+                  <p class="response-question">{{ answer.question }}</p>
+                  <p class="response-answer">{{ answer.option }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+      <div class="response-table-wrap" data-response-table hidden>
+        <table>
+          <caption>Заполненные анкеты, страница {{ stats.recent.page }}</caption>
+          <thead>
+            <tr>
+              <th>Анкета</th>
+              <th>Дата, UTC</th>
+              {% for question in stats.questions %}
+                <th>{{ question.text }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in stats.recent["items"] %}
+              <tr>
+                <th scope="row">{{ item.number }}</th>
+                <td><time datetime="{{ item.created_iso }}">{{ item.created_label }}</time></td>
+                {% for question in stats.questions %}
+                  {% set answer = item.answers | selectattr("question_id", "equalto", question.id) | first %}
+                  <td>{{ answer.option if answer else "" }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <nav class="response-pages">
+        {% if stats.recent.page > 1 %}
+          <a href="{{ url_for('analytics.stats', survey_id=survey.id, page=stats.recent.page - 1) }}">Назад</a>
+        {% endif %}
+        <span>Страница {{ stats.recent.page }} из {{ stats.recent.pages }}</span>
+        {% if stats.recent.page < stats.recent.pages %}
+          <a href="{{ url_for('analytics.stats', survey_id=survey.id, page=stats.recent.page + 1) }}">Дальше</a>
+        {% endif %}
+      </nav>
+    {% else %}
+      <p>На этой странице нет анкет.</p>
+    {% endif %}
+  </details>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename='survey-charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='survey-responses.js') }}"></script>
+{% endblock %}

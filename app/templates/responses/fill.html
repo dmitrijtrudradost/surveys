@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ survey.title }}{% endblock %}
+{% block content %}
+  <div class="form-card">
+    <h1>{{ survey.title }}</h1>
+    {% if survey.description %}<p>{{ survey.description }}</p>{% endif %}
+    <p class="muted">Регистрация не нужна. Результаты увидит автор опроса. Повторно открытая новая форма считается новым прохождением.</p>
+    {% if errors %}<div class="errors" role="alert"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="submission_key" value="{{ submission_key }}">
+      {% for question in survey.questions %}
+        {% set layout = question_layout(question) %}
+        <fieldset class="answer-question">
+          <legend>{{ layout.prompt }}</legend>
+          {% if layout.kind == "scale" %}
+            <div class="scale">
+              {% for option in question.options %}
+                <label class="scale-option">
+                  <input type="radio" name="q_{{ question.id }}" value="{{ option.id }}" required {% if selections.get(question.id)|string == option.id|string %}checked{% endif %}>
+                  <span class="scale-mark">{{ option.text }}</span>
+                </label>
+              {% endfor %}
+            </div>
+            {% if layout.captions %}
+              <div class="scale-ends"><span>{{ layout.captions[0] }}</span><span>{{ layout.captions[1] }}</span></div>
+            {% endif %}
+          {% elif layout.kind == "select" %}
+            <select name="q_{{ question.id }}" required>
+              <option value="" {% if not selections.get(question.id) %}selected{% endif %} disabled>Выберите</option>
+              {% for option in question.options %}
+                <option value="{{ option.id }}" {% if selections.get(question.id)|string == option.id|string %}selected{% endif %}>{{ option.text }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            {% for option in question.options %}
+              <label class="choice">
+                <input type="radio" name="q_{{ question.id }}" value="{{ option.id }}" required {% if selections.get(question.id)|string == option.id|string %}checked{% endif %}>
+                <span>{{ option.text }}</span>
+              </label>
+            {% endfor %}
+            {% if question.allow_custom %}
+              <label class="choice">
+                <input type="radio" name="q_{{ question.id }}" value="custom" {% if selections.get(question.id)|string == 'custom' %}checked{% endif %}>
+                <span class="choice-custom">
+                  <span>Свой ответ</span>
+                  <input type="text" name="custom_{{ question.id }}" maxlength="500" placeholder="Напишите свой вариант" value="{{ custom_texts.get(question.id, '') }}" {% if selections.get(question.id)|string != 'custom' %}disabled{% endif %}>
+                </span>
+              </label>
+            {% endif %}
+          {% endif %}
+        </fieldset>
+      {% endfor %}
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+  <script src="{{ url_for('static', filename='custom-answer.js') }}"></script>
+{% endblock %}

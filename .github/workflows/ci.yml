@@ -1,0 +1,47 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.8-bookworm
+        env:
+          POSTGRES_USER: surveys
+          POSTGRES_PASSWORD: surveys
+          POSTGRES_DB: surveys_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U surveys -d surveys_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:7.4.2-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+      - run: pip install -r requirements.txt
+      - name: secrets and checks
+        env:
+          APP_ENV: test
+          TEST_DATABASE_URL: postgresql+psycopg://surveys:surveys@127.0.0.1:5432/surveys_test
+          DATABASE_URL: postgresql+psycopg://surveys:surveys@127.0.0.1:5432/surveys_test
+          TEST_REDIS_URL: redis://127.0.0.1:6379/15
+          REDIS_URL: redis://127.0.0.1:6379/15
+          BASE_URL: http://127.0.0.1:5000
+        run: |
+          export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          export OUTBOX_ENCRYPTION_KEY="$(python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')"
+          ruff check app tests wsgi.py
+          flask --app wsgi db upgrade
+          pytest
+      - uses: docker/setup-buildx-action@v3
+      - run: docker build -t surveys:ci .

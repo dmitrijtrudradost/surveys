@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Аккаунт{% endblock %}
+{% block content %}
+  <h1>Аккаунт</h1>
+  <p>Email: {{ current_user.email_normalized }}</p>
+  <p>{% if current_user.email_verified_at %}Адрес подтверждён.{% else %}Адрес ещё не подтверждён. Публикация опросов откроется после подтверждения.{% endif %}</p>
+  {% if not current_user.email_verified_at %}
+    <form method="post" action="{{ url_for('auth.resend') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Отправить письмо ещё раз</button>
+    </form>
+  {% endif %}
+  <section class="card">
+    <h2>Новый пароль</h2>
+    <p>Текущая сессия сохранится. Остальные входы в этот аккаунт будут завершены.</p>
+    {% if password_errors %}<div class="errors" role="alert"><ul>{% for error in password_errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+    <form method="post" action="{{ url_for('auth.change_password') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Текущий пароль<input type="password" name="current_password" required autocomplete="current-password"></label>
+      <label>Новый пароль<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <label>Пароль ещё раз<input type="password" name="password_confirm" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <button type="submit">Создать новый пароль</button>
+    </form>
+    <p><a href="{{ url_for('auth.reset_request') }}">Забыл пароль</a></p>
+  </section>
+  <section class="card">
+    <h2>Удаление аккаунта</h2>
+    <p>Будут удалены сессии, письма и все ваши опросы с ответами. Резервные копии, если они ведутся оператором, могут хранить данные до истечения срока хранения. Реквизиты оператора пока не заданы.</p>
+    {% if errors %}<div class="errors" role="alert"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+    <form method="post" action="{{ url_for('auth.delete_account') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Текущий пароль<input type="password" name="password" required autocomplete="current-password"></label>
+      <label class="choice"><input type="checkbox" name="confirm" value="yes"> Я понимаю, что удаление аккаунта необратимо</label>
+      <button type="submit">Удалить аккаунт</button>
+    </form>
+  </section>
+{% endblock %}

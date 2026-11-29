@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'edit' %}Редактирование опроса{% else %}Новый опрос{% endif %}{% endblock %}
+{% block content %}
+  <h1>{% if mode == 'edit' %}Редактирование черновика{% else %}Новый опрос{% endif %}</h1>
+  <p class="muted">От 1 до 20 вопросов. В каждом вопросе от 2 до 10 разных вариантов. После публикации текст изменить нельзя.</p>
+  {% if errors %}<div class="errors" role="alert"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+  <form method="post" id="survey-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="question_count" id="question_count" value="{{ values.questions|length }}">
+    <label>Название<input type="text" name="title" value="{{ values.title }}" required maxlength="200"></label>
+    <label>Описание<textarea name="description" maxlength="2000">{{ values.description }}</textarea></label>
+    <div id="question-list">
+      {% for question in values.questions %}
+        {% set question_index = loop.index0 %}
+        <fieldset data-question>
+          <legend>Вопрос {{ loop.index }}</legend>
+          <label class="stack">Текст вопроса
+            <textarea data-field="text" name="question_text_{{ question_index }}" maxlength="500" required>{{ question.text }}</textarea>
+          </label>
+          <input type="hidden" data-option-count name="option_count_{{ question_index }}" value="{{ question.options|length }}">
+          <div data-options>
+            {% for option in question.options %}
+              <div class="option-row" data-option-row>
+                <label class="stack">Вариант {{ loop.index }}
+                  <input data-field="option" name="option_text_{{ question_index }}_{{ loop.index0 }}" value="{{ option }}" maxlength="200" required>
+                </label>
+                <button type="button" class="secondary" data-remove-option>Удалить вариант</button>
+              </div>
+            {% endfor %}
+          </div>
+          <label class="toggle">
+            <input type="checkbox" data-field="allow-custom" name="allow_custom_{{ question_index }}" value="1" {% if question.allow_custom %}checked{% endif %}>
+            <span><strong>Свой ответ.</strong> Включите, если респондент захочет вписать свой ответ.</span>
+          </label>
+          <button type="button" data-add-option>Добавить вариант</button>
+          <button type="button" class="secondary" data-remove-question>Удалить вопрос</button>
+        </fieldset>
+      {% endfor %}
+    </div>
+    <button type="button" id="add-question" class="secondary">Добавить вопрос</button>
+    <button type="submit">Сохранить черновик</button>
+  </form>
+  <script src="{{ url_for('static', filename='survey-builder.js') }}"></script>
+{% endblock %}

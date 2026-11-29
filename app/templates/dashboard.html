@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Кабинет{% endblock %}
+{% block content %}
+  <h1>Ваши опросы</h1>
+  {% if surveys %}
+    <p><a class="button secondary" href="{{ url_for('surveys.new', template='event-feedback') }}">Создать по шаблону</a></p>
+    <details class="recent-submissions">
+      <summary>
+        <span class="when-closed">Показать опросы ({{ surveys|length }})</span>
+        <span class="when-open">Скрыть опросы ({{ surveys|length }})</span>
+      </summary>
+      <h2>Текущие опросы</h2>
+      <div class="response-toolbar">
+        <div class="response-expand" data-expand-tools>
+          <button type="button" class="secondary" data-expand-all>Развернуть все</button>
+          <button type="button" class="secondary" data-collapse-all>Свернуть все</button>
+        </div>
+      </div>
+      <div class="response-list" data-response-cards>
+        {% for survey in surveys %}
+          <div class="survey-tile">
+            <a class="button survey-open" href="{{ url_for('surveys.detail', survey_id=survey.id) }}">Открыть опрос</a>
+            <details class="response-card">
+              <summary>
+                <span class="response-heading">
+                  <span>{{ survey.title }}</span>
+                  <span class="response-status">
+                    {% if survey.status == 'draft' %}Черновик{% elif survey.status == 'published' %}Опубликован{% else %}Закрыт{% endif %}
+                  </span>
+                </span>
+              </summary>
+              <div class="response-pairs">
+                {% if survey.description %}
+                  <div class="response-pair">
+                    <p class="response-question">Описание</p>
+                    <p class="response-answer">{{ survey.description }}</p>
+                  </div>
+                {% endif %}
+                <div class="response-pair">
+                  <p class="response-question">Создан</p>
+                  <p class="response-answer">{{ survey.created_at.strftime('%d.%m.%Y, %H:%M UTC') }}</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        {% endfor %}
+      </div>
+    </details>
+  {% else %}
+    <p>У вас пока нет опросов.</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('surveys.new') }}">Создайте первый опрос</a>
+      <a class="button secondary" href="{{ url_for('surveys.new', template='event-feedback') }}">Создать по шаблону</a>
+    </div>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='survey-responses.js') }}"></script>
+{% endblock %}

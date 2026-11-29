@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Новый пароль{% endblock %}
+{% block content %}
+  <h1>Новый пароль</h1>
+  {% if errors %}<div class="errors" role="alert"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if token_ok %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Новый пароль<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <label>Пароль ещё раз<input type="password" name="password_confirm" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <button type="submit">Создать новый пароль</button>
+    </form>
+  {% else %}
+    <p role="alert">Ссылка недействительна или устарела.</p>
+  {% endif %}
+{% endblock %}

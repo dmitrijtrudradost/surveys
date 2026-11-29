@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+  <h1>Пользователи</h1>
+  {% if errors %}<div class="errors" role="alert"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+  <section class="card">
+    <h2>Новый пользователь</h2>
+    <form method="post" action="{{ url_for('admin.create_user') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Email<input type="email" name="email" value="{{ email }}" autocomplete="off" required maxlength="254"></label>
+      <label>Пароль<input type="password" name="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <label>Пароль ещё раз<input type="password" name="password_confirm" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <button type="submit">Добавить пользователя</button>
+    </form>
+  </section>
+  <table>
+    <caption>Учётные записи</caption>
+    <thead>
+      <tr><th>Email</th><th>Роль</th><th>Создан</th><th>Опросы</th><th>Действие</th></tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+        <tr>
+          <td>{{ user.email }}</td>
+          <td>{% if user.is_admin %}Администратор{% else %}Автор{% endif %}</td>
+          <td>{{ user.created_label }}</td>
+          <td>{{ user.survey_count }}</td>
+          <td>
+            {% if current_user.id != user.id %}
+              <form method="post" action="{{ url_for('admin.delete_user', user_id=user.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label class="choice"><input type="checkbox" name="confirm" value="yes"> Удалить пользователя и его опросы</label>
+                <button type="submit">Удалить</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

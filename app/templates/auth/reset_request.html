@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Забыл пароль{% endblock %}
+{% block content %}
+  <h1>Забыл пароль</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <button type="submit">Отправить ссылку</button>
+  </form>
+{% endblock %}

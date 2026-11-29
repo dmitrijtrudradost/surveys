@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Подтверждение email{% endblock %}
+{% block content %}
+  <h1>Подтверждение email</h1>
+  {% if token_ok %}
+    <p>Нажмите кнопку, чтобы подтвердить адрес. Само открытие ссылки ничего не меняет.</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Подтвердить email</button>
+    </form>
+  {% else %}
+    <p role="alert">Ссылка недействительна или устарела.</p>
+  {% endif %}
+{% endblock %}

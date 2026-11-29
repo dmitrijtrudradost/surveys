@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как пользоваться сервисом опросов</title>
+  <style>
+    body { margin: 0; background: #f6f3fb; color: #241b3a; font-family: "Segoe UI", sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 36px 20px 72px; }
+    h1 { margin: 0 0 8px; font-size: 34px; }
+    h2 { margin: 28px 0 0; font-size: 28px; }
+    h3 { margin: 0 0 8px; font-size: 20px; }
+    .lead, .note, p { line-height: 1.45; }
+    .lead { margin: 0; font-size: 18px; }
+    .note { color: #5c5670; }
+    .step { background: #fff; border: 1px solid #d9d3ea; border-radius: 18px; padding: 22px; margin-top: 16px; }
+    .shot { position: relative; margin-top: 14px; }
+    img { display: block; width: 100%; border-radius: 12px; border: 1px solid #d9d3ea; }
+    .tag, .arrow { position: absolute; }
+    .tag {
+      background: #ffe14a;
+      color: #241b3a;
+      border: 2px solid #241b3a;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .arrow {
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-left: 18px solid #ffe14a;
+      filter:
+        drop-shadow(1.5px 0 0 #241b3a)
+        drop-shadow(-1.5px 0 0 #241b3a)
+        drop-shadow(0 1.5px 0 #241b3a)
+        drop-shadow(0 -1.5px 0 #241b3a);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Как пользоваться</h1>
+    <p class="lead">Версия 1.0.0. Источник — pyproject.toml. Сначала три вкладки автора, затем реальный ответ по ссылке.</p>
+    <p class="note">Снимки сделаны на локальном стенде. Это не публичный адрес. Почта и сама ссылка на снимках скрыты.</p>
+
+    <h2>Кабинет</h2>
+    <section class="step">
+      <h3>Откройте вкладку и нужный опрос</h3>
+      <p>Нажмите «Кабинет», затем «Показать опросы» и «Открыть опрос» на карточке.</p>
+      <div class="shot">
+        <img src="screenshots/v1-cabinet-tabs.png" alt="Вкладка Кабинет и карточка опроса поликлиники">
+        <span class="tag" style="top: 1%; left: 46%;">Кабинет</span>
+        <span class="arrow" style="top: 2.2%; left: 57%;"></span>
+        <span class="tag" style="top: 80%; left: 58%;">Открыть опрос</span>
+        <span class="arrow" style="top: 81.2%; left: 78%;"></span>
+      </div>
+    </section>
+    <section class="step">
+      <h3>Скопируйте ссылку</h3>
+      <p>На странице опроса нажмите «Копировать» и отправьте ссылку респонденту.</p>
+      <div class="shot">
+        <img src="screenshots/v1-survey-clinic.png" alt="Страница опроса с кнопкой Копировать">
+        <span class="tag" style="top: 54%; right: 4%;">Копировать</span>
+        <span class="arrow" style="top: 60%; right: 9%; transform: rotate(90deg);"></span>
+      </div>
+    </section>
+
+    <h2>Новый опрос</h2>
+    <section class="step">
+      <h3>Создайте черновик</h3>
+      <p>Вкладка «Новый опрос». Укажите название, вопросы и варианты, затем внизу формы нажмите «Сохранить черновик».</p>
+      <div class="shot">
+        <img src="screenshots/v1-new-survey.png" alt="Форма нового опроса">
+        <span class="tag" style="top: 1%; left: 52%;">Новый опрос</span>
+        <span class="arrow" style="top: 2.2%; left: 68%;"></span>
+        <span class="tag" style="top: 38%; left: 8%;">Название</span>
+        <span class="arrow" style="top: 44%; left: 12%; transform: rotate(90deg);"></span>
+      </div>
+    </section>
+
+    <h2>Аккаунт</h2>
+    <section class="step">
+      <h3>Проверьте почту и пароль</h3>
+      <p>Во вкладке «Аккаунт» видно, подтверждён ли адрес. Здесь же задаётся новый пароль. На снимке почта скрыта.</p>
+      <div class="shot">
+        <img src="screenshots/v1-account.png" alt="Вкладка Аккаунт без почты">
+        <span class="tag" style="top: 1%; left: 58%;">Аккаунт</span>
+        <span class="arrow" style="top: 2.2%; left: 70%;"></span>
+        <span class="tag" style="top: 34%; left: 24%;">Подтверждение</span>
+        <span class="arrow" style="top: 40%; left: 8%; transform: rotate(90deg);"></span>
+      </div>
+    </section>
+
+    <h2>Ответ по ссылке</h2>
+    <section class="step">
+      <h3>Респондент заполняет опрос</h3>
+      <p>Ссылку открывают без регистрации. На каждом вопросе выбирается один вариант. Ниже реальное прохождение опроса поликлиники: выбран «Сайт или приложение».</p>
+      <div class="shot">
+        <img src="screenshots/v1-form-filled.png" alt="Заполненная публичная форма">
+        <span class="tag" style="top: 8%; left: 62%;">Выбранный вариант</span>
+        <span class="arrow" style="top: 14%; left: 8%; transform: rotate(90deg);"></span>
+      </div>
+    </section>
+    <section class="step">
+      <h3>Анкета принята</h3>
+      <p>После «Отправить» респондент видит подтверждение. Этот проход записан: у опроса стало 9 анкет.</p>
+      <div class="shot">
+        <img src="screenshots/v1-thanks.png" alt="Страница Спасибо после отправки">
+        <span class="tag" style="top: 18%; left: 18%;">Принято</span>
+        <span class="arrow" style="top: 24%; left: 8%; transform: rotate(90deg);"></span>
+      </div>
+    </section>
+    <section class="step">
+      <h3>Автор смотрит статистику</h3>
+      <p>Вернитесь в опрос и нажмите «Статистика». Снимок сводки сделан до этого прохода, поэтому на нём ещё 8 анкет.</p>
+      <div class="shot">
+        <img src="screenshots/v1-stats-clinic.png" alt="Страница статистики опроса">
+        <span class="tag" style="top: 42%; left: 30%;">Сводка</span>
+        <span class="arrow" style="top: 44%; left: 22%; transform: rotate(180deg);"></span>
+      </div>
+      <div class="shot">
+        <img src="screenshots/v1-stats-chart-clinic.png" alt="Диаграмма первого вопроса">
+        <span class="tag" style="top: 18%; left: 36%;">Вид диаграммы</span>
+        <span class="arrow" style="top: 24%; left: 8%; transform: rotate(90deg);"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+  <h1>Регистрация автора</h1>
+  {% if errors %}<div class="errors" role="alert"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Email<input type="email" name="email" value="{{ email }}" autocomplete="email" required maxlength="254"></label>
+    <label>Пароль<input type="password" name="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+    <label>Пароль ещё раз<input type="password" name="password_confirm" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+    <button type="submit">Создать аккаунт</button>
+  </form>
+{% endblock %}
