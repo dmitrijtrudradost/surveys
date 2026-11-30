@@ -559,7 +559,7 @@ def test_seed_matches_expected_and_is_idempotent(app):
         first = import_fixtures(password)
         second = import_fixtures(password)
         assert [item["token"] for item in first] == [item["token"] for item in second]
-        payload = json.loads((app.root_path and __import__("pathlib").Path(app.root_path).parent / "output" / "03-test-surveys.json").read_text(encoding="utf-8"))
+        payload = json.loads((app.root_path and __import__("pathlib").Path(app.root_path).parent / "tests" / "fixtures" / "03-test-surveys.json").read_text(encoding="utf-8"))
         assert payload["expected_totals"]["submission_count"] == db.session.scalar(select(func.count()).select_from(Submission))
         for survey_data in payload["surveys"]:
             link = db.session.get(FixtureLink, survey_data["key"])

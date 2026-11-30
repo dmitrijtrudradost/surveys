@@ -18,7 +18,7 @@ def import_fixtures(password: str, fixture_file: Path | None = None) -> list[dic
         raise SystemExit("seed-demo запрещён в production.")
     if not isinstance(password, str) or not 12 <= len(password) <= 128:
         raise SystemExit("Пароль демо-автора должен содержать от 12 до 128 символов.")
-    path = fixture_file or Path(current_app.root_path).parent / "output" / "03-test-surveys.json"
+    path = fixture_file or Path(current_app.root_path).parent / "tests" / "fixtures" / "03-test-surveys.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
     owner = _ensure_owner(password)
     results = []

@@ -1,0 +1,2588 @@
+{
+  "schema_version": 1,
+  "purpose": "Синтетические фикстуры для development/staging и автоматических тестов; не результаты реального исследования.",
+  "import_policy": {
+    "allowed_environments": [
+      "development",
+      "staging",
+      "test"
+    ],
+    "runtime_storage": "PostgreSQL; JSON является только источником фикстур",
+    "survey_status": "published",
+    "owner": "Подтверждённый тестовый автор, пароль передаётся извне",
+    "public_token": "Генерируется приложением; fixture key не является публичным токеном",
+    "idempotency": "Повтор seed не дублирует опросы и анкеты; fixture keys сопоставляются с внутренними ID приложением",
+    "ordering": "Порядок вопросов и вариантов совпадает с порядком массивов; position начинается с 1",
+    "timestamps": "UTC, created_at анкеты берётся из фикстуры; опрос опубликован до первой анкеты"
+  },
+  "surveys": [
+    {
+      "key": "social",
+      "domain": "Социальная",
+      "title": "Общественные пространства района",
+      "description": "Помогите определить, какие общественные пространства и услуги нужны жителям района. Не указывайте адрес, имя или контакты.",
+      "questions": [
+        {
+          "key": "social_q1",
+          "type": "single_choice",
+          "required": true,
+          "text": "Как часто вы посещаете парки, скверы или общественные площадки района?",
+          "options": [
+            {
+              "key": "social_q1_o1",
+              "text": "Несколько раз в неделю"
+            },
+            {
+              "key": "social_q1_o2",
+              "text": "Примерно раз в неделю"
+            },
+            {
+              "key": "social_q1_o3",
+              "text": "Несколько раз в месяц"
+            },
+            {
+              "key": "social_q1_o4",
+              "text": "Практически не посещаю"
+            }
+          ]
+        },
+        {
+          "key": "social_q2",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какого общественного пространства вам больше всего не хватает?",
+          "options": [
+            {
+              "key": "social_q2_o1",
+              "text": "Зелёной зоны для спокойного отдыха"
+            },
+            {
+              "key": "social_q2_o2",
+              "text": "Спортивной площадки"
+            },
+            {
+              "key": "social_q2_o3",
+              "text": "Места для встреч и мероприятий"
+            },
+            {
+              "key": "social_q2_o4",
+              "text": "Детской игровой площадки"
+            }
+          ]
+        },
+        {
+          "key": "social_q3",
+          "type": "single_choice",
+          "required": true,
+          "text": "Что сильнее всего мешает пользоваться общественными пространствами?",
+          "options": [
+            {
+              "key": "social_q3_o1",
+              "text": "Неудобно добираться"
+            },
+            {
+              "key": "social_q3_o2",
+              "text": "Недостаточно освещения"
+            },
+            {
+              "key": "social_q3_o3",
+              "text": "Недостаточно чистоты и ухода"
+            },
+            {
+              "key": "social_q3_o4",
+              "text": "Существенных препятствий нет"
+            }
+          ]
+        },
+        {
+          "key": "social_q4",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какой способ участия в жизни района вам удобнее?",
+          "options": [
+            {
+              "key": "social_q4_o1",
+              "text": "Онлайн-опросы"
+            },
+            {
+              "key": "social_q4_o2",
+              "text": "Очные встречи"
+            },
+            {
+              "key": "social_q4_o3",
+              "text": "Волонтёрские мероприятия"
+            },
+            {
+              "key": "social_q4_o4",
+              "text": "Пока не планирую участвовать"
+            }
+          ]
+        },
+        {
+          "key": "social_q5",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какое улучшение вы бы выбрали в первую очередь?",
+          "options": [
+            {
+              "key": "social_q5_o1",
+              "text": "Добавить скамейки и навесы"
+            },
+            {
+              "key": "social_q5_o2",
+              "text": "Улучшить пешеходные дорожки"
+            },
+            {
+              "key": "social_q5_o3",
+              "text": "Организовать бесплатные мероприятия"
+            },
+            {
+              "key": "social_q5_o4",
+              "text": "Установить больше урн"
+            }
+          ]
+        }
+      ],
+      "sample_submissions": [
+        {
+          "key": "social_submission_01",
+          "created_at": "2026-11-24T10:00:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o1"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o1"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o1"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_02",
+          "created_at": "2026-11-24T10:01:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o1"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o2"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o1"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_03",
+          "created_at": "2026-11-24T10:02:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o1"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o3"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o1"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o3"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_04",
+          "created_at": "2026-11-24T10:03:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o2"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o4"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o1"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o4"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_05",
+          "created_at": "2026-11-24T10:04:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o2"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o1"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o2"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_06",
+          "created_at": "2026-11-24T10:05:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o3"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o2"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o2"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_07",
+          "created_at": "2026-11-24T10:06:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o3"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o3"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o2"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_08",
+          "created_at": "2026-11-24T10:07:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o3"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o4"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o3"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o3"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_09",
+          "created_at": "2026-11-24T10:08:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o1"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o1"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o1"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o4"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_10",
+          "created_at": "2026-11-24T10:09:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o2"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o2"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o2"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_11",
+          "created_at": "2026-11-24T10:10:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o3"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o3"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o3"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "social_submission_12",
+          "created_at": "2026-11-24T10:11:00Z",
+          "answers": [
+            {
+              "question_key": "social_q1",
+              "option_key": "social_q1_o1"
+            },
+            {
+              "question_key": "social_q2",
+              "option_key": "social_q2_o4"
+            },
+            {
+              "question_key": "social_q3",
+              "option_key": "social_q3_o2"
+            },
+            {
+              "question_key": "social_q4",
+              "option_key": "social_q4_o4"
+            },
+            {
+              "question_key": "social_q5",
+              "option_key": "social_q5_o2"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "submission_count": 12,
+        "answer_count": 60,
+        "question_statistics": [
+          {
+            "question_key": "social_q1",
+            "answer_count": 12,
+            "options": [
+              {
+                "option_key": "social_q1_o1",
+                "count": 5,
+                "percentage": 41.67
+              },
+              {
+                "option_key": "social_q1_o2",
+                "count": 3,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "social_q1_o3",
+                "count": 4,
+                "percentage": 33.33
+              },
+              {
+                "option_key": "social_q1_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "social_q2",
+            "answer_count": 12,
+            "options": [
+              {
+                "option_key": "social_q2_o1",
+                "count": 3,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "social_q2_o2",
+                "count": 3,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "social_q2_o3",
+                "count": 3,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "social_q2_o4",
+                "count": 3,
+                "percentage": 25.0
+              }
+            ]
+          },
+          {
+            "question_key": "social_q3",
+            "answer_count": 12,
+            "options": [
+              {
+                "option_key": "social_q3_o1",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "social_q3_o2",
+                "count": 12,
+                "percentage": 100.0
+              },
+              {
+                "option_key": "social_q3_o3",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "social_q3_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "social_q4",
+            "answer_count": 12,
+            "options": [
+              {
+                "option_key": "social_q4_o1",
+                "count": 5,
+                "percentage": 41.67
+              },
+              {
+                "option_key": "social_q4_o2",
+                "count": 4,
+                "percentage": 33.33
+              },
+              {
+                "option_key": "social_q4_o3",
+                "count": 2,
+                "percentage": 16.67
+              },
+              {
+                "option_key": "social_q4_o4",
+                "count": 1,
+                "percentage": 8.33
+              }
+            ]
+          },
+          {
+            "question_key": "social_q5",
+            "answer_count": 12,
+            "options": [
+              {
+                "option_key": "social_q5_o1",
+                "count": 5,
+                "percentage": 41.67
+              },
+              {
+                "option_key": "social_q5_o2",
+                "count": 3,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "social_q5_o3",
+                "count": 2,
+                "percentage": 16.67
+              },
+              {
+                "option_key": "social_q5_o4",
+                "count": 2,
+                "percentage": 16.67
+              }
+            ]
+          }
+        ],
+        "latest_page_1": [
+          "social_submission_12",
+          "social_submission_11",
+          "social_submission_10",
+          "social_submission_09",
+          "social_submission_08",
+          "social_submission_07",
+          "social_submission_06",
+          "social_submission_05",
+          "social_submission_04",
+          "social_submission_03"
+        ],
+        "latest_page_2": [
+          "social_submission_02",
+          "social_submission_01"
+        ]
+      }
+    },
+    {
+      "key": "science",
+      "domain": "Научная",
+      "title": "Воспроизводимость вычислительных исследований",
+      "description": "Опрос о практиках работы с кодом и данными в вычислительных исследованиях. Выберите вариант, наиболее близкий к вашей практике; названия проектов и организаций не требуются.",
+      "questions": [
+        {
+          "key": "science_q1",
+          "type": "single_choice",
+          "required": true,
+          "text": "Как вы обычно храните версии исследовательского кода?",
+          "options": [
+            {
+              "key": "science_q1_o1",
+              "text": "В системе контроля версий"
+            },
+            {
+              "key": "science_q1_o2",
+              "text": "В отдельных папках или архивах"
+            },
+            {
+              "key": "science_q1_o3",
+              "text": "В облачных документах или блокнотах без контроля версий"
+            },
+            {
+              "key": "science_q1_o4",
+              "text": "Не работаю с исследовательским кодом"
+            }
+          ]
+        },
+        {
+          "key": "science_q2",
+          "type": "single_choice",
+          "required": true,
+          "text": "Как фиксируются версии библиотек и программного окружения?",
+          "options": [
+            {
+              "key": "science_q2_o1",
+              "text": "В lock-файле или образе контейнера"
+            },
+            {
+              "key": "science_q2_o2",
+              "text": "В списке зависимостей без полного закрепления версий"
+            },
+            {
+              "key": "science_q2_o3",
+              "text": "В текстовых заметках"
+            },
+            {
+              "key": "science_q2_o4",
+              "text": "Окружение не фиксируется или вопрос неприменим"
+            }
+          ]
+        },
+        {
+          "key": "science_q3",
+          "type": "single_choice",
+          "required": true,
+          "text": "Как часто вы повторно запускаете расчёты перед представлением результатов?",
+          "options": [
+            {
+              "key": "science_q3_o1",
+              "text": "После каждого существенного изменения"
+            },
+            {
+              "key": "science_q3_o2",
+              "text": "Перед каждым представлением результатов"
+            },
+            {
+              "key": "science_q3_o3",
+              "text": "Только при обнаружении расхождений"
+            },
+            {
+              "key": "science_q3_o4",
+              "text": "Не запускаю повторно или вопрос неприменим"
+            }
+          ]
+        },
+        {
+          "key": "science_q4",
+          "type": "single_choice",
+          "required": true,
+          "text": "Что чаще всего затрудняет повторение чужого вычислительного результата?",
+          "options": [
+            {
+              "key": "science_q4_o1",
+              "text": "Недоступные исходные данные"
+            },
+            {
+              "key": "science_q4_o2",
+              "text": "Неполное описание окружения"
+            },
+            {
+              "key": "science_q4_o3",
+              "text": "Недостаточная документация кода"
+            },
+            {
+              "key": "science_q4_o4",
+              "text": "Нет опыта повторения чужих результатов"
+            }
+          ]
+        },
+        {
+          "key": "science_q5",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какой материал вы считаете наиболее полезным дополнением к публикации?",
+          "options": [
+            {
+              "key": "science_q5_o1",
+              "text": "Исполняемый пример с данными"
+            },
+            {
+              "key": "science_q5_o2",
+              "text": "Подробное описание методов"
+            },
+            {
+              "key": "science_q5_o3",
+              "text": "Контейнер с окружением"
+            },
+            {
+              "key": "science_q5_o4",
+              "text": "Набор автоматических проверок"
+            },
+            {
+              "key": "science_q5_o5",
+              "text": "Не могу выбрать"
+            }
+          ]
+        }
+      ],
+      "sample_submissions": [
+        {
+          "key": "science_submission_01",
+          "created_at": "2026-11-24T11:00:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o1"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o1"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o1"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "science_submission_02",
+          "created_at": "2026-11-24T11:01:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o1"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o2"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o1"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "science_submission_03",
+          "created_at": "2026-11-24T11:02:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o1"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o3"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o1"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o3"
+            }
+          ]
+        },
+        {
+          "key": "science_submission_04",
+          "created_at": "2026-11-24T11:03:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o2"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o4"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o1"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o4"
+            }
+          ]
+        },
+        {
+          "key": "science_submission_05",
+          "created_at": "2026-11-24T11:04:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o2"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o1"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o2"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o5"
+            }
+          ]
+        },
+        {
+          "key": "science_submission_06",
+          "created_at": "2026-11-24T11:05:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o3"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o2"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o2"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "science_submission_07",
+          "created_at": "2026-11-24T11:06:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o3"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o3"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o2"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "science_submission_08",
+          "created_at": "2026-11-24T11:07:00Z",
+          "answers": [
+            {
+              "question_key": "science_q1",
+              "option_key": "science_q1_o3"
+            },
+            {
+              "question_key": "science_q2",
+              "option_key": "science_q2_o4"
+            },
+            {
+              "question_key": "science_q3",
+              "option_key": "science_q3_o2"
+            },
+            {
+              "question_key": "science_q4",
+              "option_key": "science_q4_o3"
+            },
+            {
+              "question_key": "science_q5",
+              "option_key": "science_q5_o3"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "submission_count": 8,
+        "answer_count": 40,
+        "question_statistics": [
+          {
+            "question_key": "science_q1",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "science_q1_o1",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "science_q1_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "science_q1_o3",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "science_q1_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "science_q2",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "science_q2_o1",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "science_q2_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "science_q2_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "science_q2_o4",
+                "count": 2,
+                "percentage": 25.0
+              }
+            ]
+          },
+          {
+            "question_key": "science_q3",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "science_q3_o1",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "science_q3_o2",
+                "count": 8,
+                "percentage": 100.0
+              },
+              {
+                "option_key": "science_q3_o3",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "science_q3_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "science_q4",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "science_q4_o1",
+                "count": 4,
+                "percentage": 50.0
+              },
+              {
+                "option_key": "science_q4_o2",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "science_q4_o3",
+                "count": 1,
+                "percentage": 12.5
+              },
+              {
+                "option_key": "science_q4_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "science_q5",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "science_q5_o1",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "science_q5_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "science_q5_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "science_q5_o4",
+                "count": 1,
+                "percentage": 12.5
+              },
+              {
+                "option_key": "science_q5_o5",
+                "count": 1,
+                "percentage": 12.5
+              }
+            ]
+          }
+        ],
+        "latest_page_1": [
+          "science_submission_08",
+          "science_submission_07",
+          "science_submission_06",
+          "science_submission_05",
+          "science_submission_04",
+          "science_submission_03",
+          "science_submission_02",
+          "science_submission_01"
+        ],
+        "latest_page_2": []
+      }
+    },
+    {
+      "key": "engineering",
+      "domain": "Инженерная",
+      "title": "Удобство системы технического обслуживания",
+      "description": "Оцените организацию технического обслуживания оборудования. Не указывайте модели, серийные номера, названия предприятий или сведения об авариях.",
+      "questions": [
+        {
+          "key": "engineering_q1",
+          "type": "single_choice",
+          "required": true,
+          "text": "Как преимущественно регистрируются заявки на обслуживание?",
+          "options": [
+            {
+              "key": "engineering_q1_o1",
+              "text": "В специализированной системе"
+            },
+            {
+              "key": "engineering_q1_o2",
+              "text": "В электронной таблице"
+            },
+            {
+              "key": "engineering_q1_o3",
+              "text": "В почте или мессенджере"
+            },
+            {
+              "key": "engineering_q1_o4",
+              "text": "Единого способа нет или вопрос неприменим"
+            }
+          ]
+        },
+        {
+          "key": "engineering_q2",
+          "type": "single_choice",
+          "required": true,
+          "text": "Насколько удобно найти актуальную инструкцию по обслуживанию?",
+          "options": [
+            {
+              "key": "engineering_q2_o1",
+              "text": "Очень удобно"
+            },
+            {
+              "key": "engineering_q2_o2",
+              "text": "Скорее удобно"
+            },
+            {
+              "key": "engineering_q2_o3",
+              "text": "Скорее неудобно"
+            },
+            {
+              "key": "engineering_q2_o4",
+              "text": "Инструкции недоступны или вопрос неприменим"
+            }
+          ]
+        },
+        {
+          "key": "engineering_q3",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какая информация в карточке оборудования полезнее всего при планировании работ?",
+          "options": [
+            {
+              "key": "engineering_q3_o1",
+              "text": "История обслуживания"
+            },
+            {
+              "key": "engineering_q3_o2",
+              "text": "График плановых работ"
+            },
+            {
+              "key": "engineering_q3_o3",
+              "text": "Перечень запасных частей"
+            },
+            {
+              "key": "engineering_q3_o4",
+              "text": "Контакты ответственных специалистов"
+            }
+          ]
+        },
+        {
+          "key": "engineering_q4",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какое уведомление о плановом обслуживании удобнее?",
+          "options": [
+            {
+              "key": "engineering_q4_o1",
+              "text": "Сообщение в рабочей системе"
+            },
+            {
+              "key": "engineering_q4_o2",
+              "text": "Письмо на рабочую почту"
+            },
+            {
+              "key": "engineering_q4_o3",
+              "text": "Уведомление в календаре"
+            },
+            {
+              "key": "engineering_q4_o4",
+              "text": "Сводный список без отдельных уведомлений"
+            }
+          ]
+        },
+        {
+          "key": "engineering_q5",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какое улучшение системы вы бы выбрали первым?",
+          "options": [
+            {
+              "key": "engineering_q5_o1",
+              "text": "Быстрый поиск оборудования"
+            },
+            {
+              "key": "engineering_q5_o2",
+              "text": "Мобильную форму заявки"
+            },
+            {
+              "key": "engineering_q5_o3",
+              "text": "Автоматические напоминания"
+            },
+            {
+              "key": "engineering_q5_o4",
+              "text": "Наглядную историю выполненных работ"
+            }
+          ]
+        }
+      ],
+      "sample_submissions": [
+        {
+          "key": "engineering_submission_01",
+          "created_at": "2026-11-24T12:00:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o1"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o1"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o1"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "engineering_submission_02",
+          "created_at": "2026-11-24T12:01:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o1"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o2"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o1"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "engineering_submission_03",
+          "created_at": "2026-11-24T12:02:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o1"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o3"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o1"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o3"
+            }
+          ]
+        },
+        {
+          "key": "engineering_submission_04",
+          "created_at": "2026-11-24T12:03:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o2"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o4"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o1"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o4"
+            }
+          ]
+        },
+        {
+          "key": "engineering_submission_05",
+          "created_at": "2026-11-24T12:04:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o2"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o1"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o2"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "engineering_submission_06",
+          "created_at": "2026-11-24T12:05:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o3"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o2"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o2"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "engineering_submission_07",
+          "created_at": "2026-11-24T12:06:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o3"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o3"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o2"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "engineering_submission_08",
+          "created_at": "2026-11-24T12:07:00Z",
+          "answers": [
+            {
+              "question_key": "engineering_q1",
+              "option_key": "engineering_q1_o3"
+            },
+            {
+              "question_key": "engineering_q2",
+              "option_key": "engineering_q2_o4"
+            },
+            {
+              "question_key": "engineering_q3",
+              "option_key": "engineering_q3_o2"
+            },
+            {
+              "question_key": "engineering_q4",
+              "option_key": "engineering_q4_o3"
+            },
+            {
+              "question_key": "engineering_q5",
+              "option_key": "engineering_q5_o3"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "submission_count": 8,
+        "answer_count": 40,
+        "question_statistics": [
+          {
+            "question_key": "engineering_q1",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "engineering_q1_o1",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "engineering_q1_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "engineering_q1_o3",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "engineering_q1_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "engineering_q2",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "engineering_q2_o1",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "engineering_q2_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "engineering_q2_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "engineering_q2_o4",
+                "count": 2,
+                "percentage": 25.0
+              }
+            ]
+          },
+          {
+            "question_key": "engineering_q3",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "engineering_q3_o1",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "engineering_q3_o2",
+                "count": 8,
+                "percentage": 100.0
+              },
+              {
+                "option_key": "engineering_q3_o3",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "engineering_q3_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "engineering_q4",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "engineering_q4_o1",
+                "count": 4,
+                "percentage": 50.0
+              },
+              {
+                "option_key": "engineering_q4_o2",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "engineering_q4_o3",
+                "count": 1,
+                "percentage": 12.5
+              },
+              {
+                "option_key": "engineering_q4_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "engineering_q5",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "engineering_q5_o1",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "engineering_q5_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "engineering_q5_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "engineering_q5_o4",
+                "count": 1,
+                "percentage": 12.5
+              }
+            ]
+          }
+        ],
+        "latest_page_1": [
+          "engineering_submission_08",
+          "engineering_submission_07",
+          "engineering_submission_06",
+          "engineering_submission_05",
+          "engineering_submission_04",
+          "engineering_submission_03",
+          "engineering_submission_02",
+          "engineering_submission_01"
+        ],
+        "latest_page_2": []
+      }
+    },
+    {
+      "key": "medical",
+      "domain": "Медицинская",
+      "title": "Удобство записи и навигации в поликлинике",
+      "description": "Опрос об организации посещения поликлиники. Вопросы не касаются диагнозов, лечения или состояния здоровья. Не указывайте персональные сведения.",
+      "questions": [
+        {
+          "key": "medical_q1",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какой канал записи на приём вам удобнее?",
+          "options": [
+            {
+              "key": "medical_q1_o1",
+              "text": "Сайт или приложение"
+            },
+            {
+              "key": "medical_q1_o2",
+              "text": "Телефон"
+            },
+            {
+              "key": "medical_q1_o3",
+              "text": "Регистратура"
+            },
+            {
+              "key": "medical_q1_o4",
+              "text": "Терминал самообслуживания"
+            }
+          ]
+        },
+        {
+          "key": "medical_q2",
+          "type": "single_choice",
+          "required": true,
+          "text": "Насколько понятно в интерфейсе записи обозначены доступные дата и время?",
+          "options": [
+            {
+              "key": "medical_q2_o1",
+              "text": "Полностью понятно"
+            },
+            {
+              "key": "medical_q2_o2",
+              "text": "Скорее понятно"
+            },
+            {
+              "key": "medical_q2_o3",
+              "text": "Скорее непонятно"
+            },
+            {
+              "key": "medical_q2_o4",
+              "text": "Не пользовался электронным интерфейсом"
+            }
+          ]
+        },
+        {
+          "key": "medical_q3",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какое напоминание о записи вам удобнее?",
+          "options": [
+            {
+              "key": "medical_q3_o1",
+              "text": "Уведомление в приложении"
+            },
+            {
+              "key": "medical_q3_o2",
+              "text": "SMS"
+            },
+            {
+              "key": "medical_q3_o3",
+              "text": "Электронное письмо"
+            },
+            {
+              "key": "medical_q3_o4",
+              "text": "Напоминание в календаре"
+            },
+            {
+              "key": "medical_q3_o5",
+              "text": "Напоминания не нужны"
+            }
+          ]
+        },
+        {
+          "key": "medical_q4",
+          "type": "single_choice",
+          "required": true,
+          "text": "Насколько легко ориентироваться в здании по указателям?",
+          "options": [
+            {
+              "key": "medical_q4_o1",
+              "text": "Легко нахожу нужное место"
+            },
+            {
+              "key": "medical_q4_o2",
+              "text": "Иногда требуется помощь"
+            },
+            {
+              "key": "medical_q4_o3",
+              "text": "Часто требуется помощь"
+            },
+            {
+              "key": "medical_q4_o4",
+              "text": "Не могу оценить"
+            }
+          ]
+        },
+        {
+          "key": "medical_q5",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какую организационную информацию стоит сделать заметнее?",
+          "options": [
+            {
+              "key": "medical_q5_o1",
+              "text": "Схему расположения кабинетов"
+            },
+            {
+              "key": "medical_q5_o2",
+              "text": "Режим работы регистратуры"
+            },
+            {
+              "key": "medical_q5_o3",
+              "text": "Порядок отмены или переноса записи"
+            },
+            {
+              "key": "medical_q5_o4",
+              "text": "Контакты для организационных вопросов"
+            }
+          ]
+        }
+      ],
+      "sample_submissions": [
+        {
+          "key": "medical_submission_01",
+          "created_at": "2026-11-24T13:00:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o1"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o1"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o1"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "medical_submission_02",
+          "created_at": "2026-11-24T13:01:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o1"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o2"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o1"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "medical_submission_03",
+          "created_at": "2026-11-24T13:02:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o1"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o3"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o1"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o3"
+            }
+          ]
+        },
+        {
+          "key": "medical_submission_04",
+          "created_at": "2026-11-24T13:03:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o2"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o4"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o1"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o4"
+            }
+          ]
+        },
+        {
+          "key": "medical_submission_05",
+          "created_at": "2026-11-24T13:04:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o2"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o1"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o2"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "medical_submission_06",
+          "created_at": "2026-11-24T13:05:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o3"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o2"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o2"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "medical_submission_07",
+          "created_at": "2026-11-24T13:06:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o3"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o3"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o2"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "medical_submission_08",
+          "created_at": "2026-11-24T13:07:00Z",
+          "answers": [
+            {
+              "question_key": "medical_q1",
+              "option_key": "medical_q1_o3"
+            },
+            {
+              "question_key": "medical_q2",
+              "option_key": "medical_q2_o4"
+            },
+            {
+              "question_key": "medical_q3",
+              "option_key": "medical_q3_o2"
+            },
+            {
+              "question_key": "medical_q4",
+              "option_key": "medical_q4_o3"
+            },
+            {
+              "question_key": "medical_q5",
+              "option_key": "medical_q5_o3"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "submission_count": 8,
+        "answer_count": 40,
+        "question_statistics": [
+          {
+            "question_key": "medical_q1",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "medical_q1_o1",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "medical_q1_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "medical_q1_o3",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "medical_q1_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "medical_q2",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "medical_q2_o1",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "medical_q2_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "medical_q2_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "medical_q2_o4",
+                "count": 2,
+                "percentage": 25.0
+              }
+            ]
+          },
+          {
+            "question_key": "medical_q3",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "medical_q3_o1",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "medical_q3_o2",
+                "count": 8,
+                "percentage": 100.0
+              },
+              {
+                "option_key": "medical_q3_o3",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "medical_q3_o4",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "medical_q3_o5",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "medical_q4",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "medical_q4_o1",
+                "count": 4,
+                "percentage": 50.0
+              },
+              {
+                "option_key": "medical_q4_o2",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "medical_q4_o3",
+                "count": 1,
+                "percentage": 12.5
+              },
+              {
+                "option_key": "medical_q4_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "medical_q5",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "medical_q5_o1",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "medical_q5_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "medical_q5_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "medical_q5_o4",
+                "count": 1,
+                "percentage": 12.5
+              }
+            ]
+          }
+        ],
+        "latest_page_1": [
+          "medical_submission_08",
+          "medical_submission_07",
+          "medical_submission_06",
+          "medical_submission_05",
+          "medical_submission_04",
+          "medical_submission_03",
+          "medical_submission_02",
+          "medical_submission_01"
+        ],
+        "latest_page_2": []
+      }
+    },
+    {
+      "key": "legal",
+      "domain": "Юридическая",
+      "title": "Удобство сервиса записи на юридическую консультацию",
+      "description": "Опрос о понятности и удобстве сервиса записи. Не описывайте обстоятельства дел, документы, участников споров или иные конфиденциальные сведения.",
+      "questions": [
+        {
+          "key": "legal_q1",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какой формат первой консультации вам удобнее?",
+          "options": [
+            {
+              "key": "legal_q1_o1",
+              "text": "Видеосвязь"
+            },
+            {
+              "key": "legal_q1_o2",
+              "text": "Телефон"
+            },
+            {
+              "key": "legal_q1_o3",
+              "text": "Личная встреча"
+            },
+            {
+              "key": "legal_q1_o4",
+              "text": "Текстовый чат"
+            }
+          ]
+        },
+        {
+          "key": "legal_q2",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какая информация нужна вам в карточке специалиста в первую очередь?",
+          "options": [
+            {
+              "key": "legal_q2_o1",
+              "text": "Области практики"
+            },
+            {
+              "key": "legal_q2_o2",
+              "text": "Стоимость и продолжительность консультации"
+            },
+            {
+              "key": "legal_q2_o3",
+              "text": "Опыт работы"
+            },
+            {
+              "key": "legal_q2_o4",
+              "text": "Доступное время для записи"
+            }
+          ]
+        },
+        {
+          "key": "legal_q3",
+          "type": "single_choice",
+          "required": true,
+          "text": "Насколько понятно описан порядок записи на консультацию?",
+          "options": [
+            {
+              "key": "legal_q3_o1",
+              "text": "Полностью понятно"
+            },
+            {
+              "key": "legal_q3_o2",
+              "text": "Скорее понятно"
+            },
+            {
+              "key": "legal_q3_o3",
+              "text": "Скорее непонятно"
+            },
+            {
+              "key": "legal_q3_o4",
+              "text": "Пока не знаком с порядком записи"
+            }
+          ]
+        },
+        {
+          "key": "legal_q4",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какой способ подтверждения записи удобнее?",
+          "options": [
+            {
+              "key": "legal_q4_o1",
+              "text": "Уведомление в личном кабинете"
+            },
+            {
+              "key": "legal_q4_o2",
+              "text": "Электронное письмо"
+            },
+            {
+              "key": "legal_q4_o3",
+              "text": "SMS"
+            },
+            {
+              "key": "legal_q4_o4",
+              "text": "Телефонный звонок"
+            }
+          ]
+        },
+        {
+          "key": "legal_q5",
+          "type": "single_choice",
+          "required": true,
+          "text": "Какое улучшение сервиса вы бы выбрали первым?",
+          "options": [
+            {
+              "key": "legal_q5_o1",
+              "text": "Сравнение форматов и стоимости консультаций"
+            },
+            {
+              "key": "legal_q5_o2",
+              "text": "Выбор времени без звонка"
+            },
+            {
+              "key": "legal_q5_o3",
+              "text": "Понятные правила отмены записи"
+            },
+            {
+              "key": "legal_q5_o4",
+              "text": "Статус обращения в личном кабинете"
+            },
+            {
+              "key": "legal_q5_o5",
+              "text": "Затрудняюсь ответить"
+            }
+          ]
+        }
+      ],
+      "sample_submissions": [
+        {
+          "key": "legal_submission_01",
+          "created_at": "2026-11-24T14:00:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o1"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o1"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o1"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "legal_submission_02",
+          "created_at": "2026-11-24T14:01:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o1"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o2"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o1"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "legal_submission_03",
+          "created_at": "2026-11-24T14:02:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o1"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o3"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o1"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o3"
+            }
+          ]
+        },
+        {
+          "key": "legal_submission_04",
+          "created_at": "2026-11-24T14:03:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o2"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o4"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o1"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o4"
+            }
+          ]
+        },
+        {
+          "key": "legal_submission_05",
+          "created_at": "2026-11-24T14:04:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o2"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o1"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o2"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o5"
+            }
+          ]
+        },
+        {
+          "key": "legal_submission_06",
+          "created_at": "2026-11-24T14:05:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o3"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o2"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o2"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o1"
+            }
+          ]
+        },
+        {
+          "key": "legal_submission_07",
+          "created_at": "2026-11-24T14:06:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o3"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o3"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o2"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o2"
+            }
+          ]
+        },
+        {
+          "key": "legal_submission_08",
+          "created_at": "2026-11-24T14:07:00Z",
+          "answers": [
+            {
+              "question_key": "legal_q1",
+              "option_key": "legal_q1_o3"
+            },
+            {
+              "question_key": "legal_q2",
+              "option_key": "legal_q2_o4"
+            },
+            {
+              "question_key": "legal_q3",
+              "option_key": "legal_q3_o2"
+            },
+            {
+              "question_key": "legal_q4",
+              "option_key": "legal_q4_o3"
+            },
+            {
+              "question_key": "legal_q5",
+              "option_key": "legal_q5_o3"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "submission_count": 8,
+        "answer_count": 40,
+        "question_statistics": [
+          {
+            "question_key": "legal_q1",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "legal_q1_o1",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "legal_q1_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "legal_q1_o3",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "legal_q1_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "legal_q2",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "legal_q2_o1",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "legal_q2_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "legal_q2_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "legal_q2_o4",
+                "count": 2,
+                "percentage": 25.0
+              }
+            ]
+          },
+          {
+            "question_key": "legal_q3",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "legal_q3_o1",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "legal_q3_o2",
+                "count": 8,
+                "percentage": 100.0
+              },
+              {
+                "option_key": "legal_q3_o3",
+                "count": 0,
+                "percentage": 0.0
+              },
+              {
+                "option_key": "legal_q3_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "legal_q4",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "legal_q4_o1",
+                "count": 4,
+                "percentage": 50.0
+              },
+              {
+                "option_key": "legal_q4_o2",
+                "count": 3,
+                "percentage": 37.5
+              },
+              {
+                "option_key": "legal_q4_o3",
+                "count": 1,
+                "percentage": 12.5
+              },
+              {
+                "option_key": "legal_q4_o4",
+                "count": 0,
+                "percentage": 0.0
+              }
+            ]
+          },
+          {
+            "question_key": "legal_q5",
+            "answer_count": 8,
+            "options": [
+              {
+                "option_key": "legal_q5_o1",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "legal_q5_o2",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "legal_q5_o3",
+                "count": 2,
+                "percentage": 25.0
+              },
+              {
+                "option_key": "legal_q5_o4",
+                "count": 1,
+                "percentage": 12.5
+              },
+              {
+                "option_key": "legal_q5_o5",
+                "count": 1,
+                "percentage": 12.5
+              }
+            ]
+          }
+        ],
+        "latest_page_1": [
+          "legal_submission_08",
+          "legal_submission_07",
+          "legal_submission_06",
+          "legal_submission_05",
+          "legal_submission_04",
+          "legal_submission_03",
+          "legal_submission_02",
+          "legal_submission_01"
+        ],
+        "latest_page_2": []
+      }
+    }
+  ],
+  "expected_totals": {
+    "survey_count": 5,
+    "question_count": 25,
+    "option_count": 103,
+    "submission_count": 44,
+    "answer_count": 220
+  }
+}

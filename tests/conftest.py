@@ -161,4 +161,4 @@ def create_draft(client, title: str = "Городской опрос", questions
     return response.headers["Location"]
 
 
-FIXTURE_PATH = Path(__file__).resolve().parents[1] / "output" / "03-test-surveys.json"
+FIXTURE_PATH = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "03-test-surveys.json"
