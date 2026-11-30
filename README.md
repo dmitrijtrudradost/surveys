@@ -25,6 +25,24 @@ Python 3.12, Flask 3.1.3, SQLAlchemy 2.1.9, Alembic 1.20.1, PostgreSQL и Redis.
 
 ## Как запустить
 
+### Основные файлы и функции
+
+| Файл или каталог | Назначение |
+|---|---|
+| `main.py`, `wsgi.py` | Локальный запуск процессов и точка входа Flask |
+| `app/__init__.py`, `app/config.py` | Сборка приложения и чтение настроек |
+| `app/auth/` | Регистрация, вход, подтверждение почты и управление паролем |
+| `app/surveys/routes.py` | `dashboard`, `new`, `detail`, `edit`: кабинет, создание, просмотр и редактирование опроса |
+| `app/surveys/services.py` | Операции с опросами и проверка доступа владельца |
+| `app/responses/` | Форма респондента, проверка и сохранение ответов |
+| `app/analytics/routes.py` | `stats` показывает статистику, `export_results` выгружает результаты в JSON |
+| `app/database/models.py`, `migrations/` | Модели PostgreSQL и миграции схемы |
+| `app/notifications/` | Очередь писем и отдельный worker отправки |
+| `app/templates/`, `app/static/` | HTML-шаблоны, стили, конструктор и диаграммы |
+| `tests/`, `docs/` | Автоматические проверки и документация |
+
+### Подготовка и запуск
+
 Нужны Python 3.12 и уже запущенный PostgreSQL. Образец настроек — `.env.example`.
 
 Из корня проекта:
